@@ -1,0 +1,55 @@
+project_owner: "Md Zakir Hossain"
+github_username: "MdZakirHossain01"
+github_repository: "lung-colon-hybrid-dl-md-zakir-hossain"
+dataset:
+  name: "Lung and Colon Histopathological Images (LC25000)"
+  source_url: "https://www.kaggle.com/datasets/andrewmvd/lung-and-colon-cancer-histopathological-images"
+  download_url: "https://www.kaggle.com/api/v1/datasets/download/andrewmvd/lung-and-colon-cancer-histopathological-images"
+  origin_url: "https://github.com/tampapath/lung_colon_image_set"
+  citation: "Borkowski et al., arXiv:1912.12142, 2019"
+  license: "CC BY-SA 4.0 (as listed on Kaggle)"
+  version: "1"
+  sha256: "382c98315435cbbf559be5da94cc0b62f696434e30e15feefebe9c892de01728"
+  path: "data/raw/lc25000.zip"
+  class_names:
+    - "colon_adenocarcinoma"
+    - "colon_benign_tissue"
+    - "lung_adenocarcinoma"
+    - "lung_benign_tissue"
+    - "lung_squamous_cell_carcinoma"
+  expected_class_count: 5
+  image_size: [224, 224]
+split:
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  test_fraction: 0.15
+  seed: 42
+grouping:
+  # Recovers the original image behind each pre-augmented file.
+  candidates: 30
+  keypoints: 300
+  match_size: 384
+  min_inliers: 15
+  # Rotating by up to 25 degrees and cropping rescales by 1/(cos 25 + sin 25) = 0.75.
+  max_scale_change: 0.45
+  workers: 6
+training:
+  batch_size: 32
+  epochs: 25          # length of the training curves in the paper's Figure 3
+  learning_rate: 0.0001
+  weight_decay: 0.0
+  early_stopping_patience: 8
+  lr_patience: 3
+  lr_factor: 0.5
+  normalization: "minmax"   # minmax | zscore | imagenet
+  class_weights: false
+  amp: true
+augmentation:
+  rotation_degrees: 25
+  translation: 0.10
+  zoom: 0.10
+  shear_degrees: 8
+  horizontal_flip: true
+  vertical_flip: true
+  brightness: 0.15
+  contrast: 0.15

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+/data/raw/*
+/data/interim/*
+/data/processed/*
+!/data/**/.gitkeep
+/artifacts/checkpoints/*
+!/artifacts/checkpoints/.gitkeep
+/artifacts/reductions/*.pt
+*.npy
+/artifacts/logs/
+/artifacts/manifests/

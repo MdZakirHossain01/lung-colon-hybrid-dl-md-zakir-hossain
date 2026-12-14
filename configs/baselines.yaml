@@ -1,0 +1,7 @@
+# Pretrained baselines use ImageNet weights and ImageNet normalisation.
+simple_cnn: {pretrained: false, epochs: 25, learning_rate: 0.0001}
+vgg16: {pretrained: true, trainable: "last convolution block and classifier", epochs: 6, learning_rate: 0.0001}
+vgg19: {pretrained: true, trainable: "last convolution block and classifier", epochs: 6, learning_rate: 0.0001}
+resnet50: {pretrained: true, trainable: "all layers", epochs: 6, learning_rate: 0.0001}
+densenet121: {pretrained: true, trainable: "all layers", epochs: 6, learning_rate: 0.0001}
+efficientnet_b0: {pretrained: true, trainable: "all layers", epochs: 6, learning_rate: 0.0003}
